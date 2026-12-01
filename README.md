@@ -23,7 +23,7 @@ Some extra tools that can be useful for debugging etc, found in the `extra_tools
 
 | File | Commands | Description |
 | --- | --- | --- |
-| `hitreg_debugger.lua` | `red_sv_hitreg_debugger` `red_cl_hitreg_debugger` | This script will display bullet tracers and hitboxes for debugging hit registration. Requires P2P and developer 1. Kind of like `sv_showlagcompensation 1` but it shows client and server hitboxes aswell as bullets. |
+| `hitreg_debugger.lua` | Runs directly when ran, run both on client and server. | This script will display bullet tracers and hitboxes for debugging hit registration. Requires P2P and developer 1. Kind of like `sv_showlagcompensation 1` but it shows client and server hitboxes aswell as bullets. |
 | `grep.lua` | `grep` | This script allows you to search for strings within all lua files on the server or client. Useful for quickly locating code snippets or debugging. Recommended to run on the server as client lua files are often not accessible |
 
 ## Useful external tools
