@@ -14,21 +14,32 @@ local ignoredClasses = {
     gmod_hands = true,
 }
 
-local function displayHitboxes( ent, hitEnt, hitBox )
-    local set = ent:GetHitboxSet()
-    if not set then return end
+local function displayHitboxes( ent, hitEnt, hitBox, hitSet )
+    local setCount = ent:GetHitboxSetCount()
+    if not setCount or setCount == 0 then return end
 
-    local count = ent:GetHitBoxCount( set )
-    if not count or count == 0 then return end
+    local scale = ent:GetModelScale()
+    for set = 0, setCount - 1 do
+        local count = ent:GetHitBoxCount( set )
+        if count and count > 0 then
+            for hb = 0, count - 1 do
+                local bone = ent:GetHitBoxBone( hb, set )
+                local mins, maxs = ent:GetHitBoxBounds( hb, set )
+                local matrix = bone and ent:GetBoneMatrix( bone )
 
-    for hb = 0, count - 1 do
-        local bone = ent:GetHitBoxBone( hb, set )
-        local mins, maxs = ent:GetHitBoxBounds( hb, set )
-        local matrix = bone and ent:GetBoneMatrix( bone )
+                if matrix and mins then
+                    local bonescale = ent:GetManipulateBoneScale( bone )
 
-        if matrix and mins then
-            local col = ( ent == hitEnt and hb == hitBox ) and hitHitboxColor or hitboxColor
-            debugoverlay.BoxAngles( matrix:GetTranslation(), mins, maxs, matrix:GetAngles(), DURATION, col )
+                    mins:Mul( scale )
+                    mins:Mul( bonescale )
+                    maxs:Mul( scale )
+                    maxs:Mul( bonescale )
+
+                    local isHit = ent == hitEnt and set == hitSet and hb == hitBox
+                    local col = isHit and hitHitboxColor or hitboxColor
+                    debugoverlay.BoxAngles( matrix:GetTranslation(), mins, maxs, matrix:GetAngles(), DURATION, col )
+                end
+            end
         end
     end
 end
@@ -48,7 +59,7 @@ hook.Add( "PostEntityFireBullets", "ShowBulletTracers", function( ent, data )
 
     for _, other in ipairs( ents.FindAlongRay( tr.StartPos, tr.HitPos, -SEARCH_PAD, SEARCH_PAD ) ) do
         if other ~= ent and IsValid( other ) and other:GetOwner() ~= ent and not ignoredClasses[other:GetClass()] and not other:IsWeapon() and other:GetModel() then
-            displayHitboxes( other, tr.Entity, tr.HitBox )
+            displayHitboxes( other, tr.Entity, tr.HitBox, other:GetHitboxSet() )
         end
     end
 end )
