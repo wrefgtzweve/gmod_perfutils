@@ -4,7 +4,7 @@ Various scripts I've made over the years to find performance bottle necks in gar
 ## Installation
 Either clone/download the repository and put it in your `addons/` folder or run the individual files, the files are designed to be able to be ran by themselves and have superadmin checks.
 
-## Usage
+## Performance tools
 | File | Commands | Description |
 | --- | --- | --- |
 | `sh_hookperf.lua` | `red_sv_hookperf` `red_cl_hookperf` | This script will log the time taken to run each hook over the span of the amount of time give, defaults to 10 seconds. This can be useful to find laggy hooks without having to use something as heavy as FProfiler as that can cause significiant lag while active, thus being hard to use on servers. |
@@ -19,7 +19,15 @@ Either clone/download the repository and put it in your `addons/` folder or run 
 | `sh_gcperf.lua` | `red_sv_gcperf` `red_cl_gcperf` | This script combines the hook and scripted entity wrapping of `sh_hookperf.lua` and `sh_sentperf.lua`, but instead of timing it checks the difference of `collectgarbage( "count" )` before and after each call to see how much garbage (Lua memory, in KB) each function generates. Results are listed at the end sorted by memory generated, hooks both individually and summed by hook name, plus a total for entity methods. Only calls with a positive net diff are counted, zero and negative calls (where GC ran and collected) are ignored. Keep in mind the value is a net diff, so garbage collected during a call can hide allocations. |
 
 ## Extra tools
-Tools i often use and can recommend for performance profiling.
+Some extra tools that can be useful for debugging etc, found in the `extra_tools` folder.
+
+| File | Commands | Description |
+| --- | --- | --- |
+| `hitreg_debugger.lua` | `red_sv_hitreg_debugger` `red_cl_hitreg_debugger` | This script will display bullet tracers and hitboxes for debugging hit registration. Requires P2P and developer 1. Kind of like `sv_showlagcompensation 1` but it shows client and server hitboxes aswell as bullets. |
+| `grep.lua` | `grep` | This script allows you to search for strings within all lua files on the server or client. Useful for quickly locating code snippets or debugging. Recommended to run on the server as client lua files are often not accessible |
+
+## Useful external tools
+External tools i often use and can recommend for performance profiling.
 
 | Tool  | Description |
 | ------------- | ------------- |
@@ -27,3 +35,4 @@ Tools i often use and can recommend for performance profiling.
 | concmd `+showbudget` | Shows the budget panel in the top right corner of the screen. This shows how long each frame is taking to render, super useful as the first step in finding performance issues. This isn't limited to lua either which is a big bonus.  |
 | concmd `+showvprof` | Shows the vprof panel, has detailed information about costs. |
 | convar `phys_speeds 1` | Shows the amount of time it took per tick to execute see [here](https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/mp/src/game/server/physics.cpp#L1697) for the source. |
+| https://vprof.redox.to/ | A web-based display tool for visualizing vprof data. Processes it all in your browser. |
